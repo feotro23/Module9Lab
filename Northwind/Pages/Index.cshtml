@@ -1,10 +1,40 @@
-﻿@page
+﻿@* ===========================
+   Page Directives
+   =========================== *@
+
+@* Declare this as a routable Razor Page *@
+@page
+
+@* Bind this view to the IndexModel page model (code-behind) *@
 @model IndexModel
+
+@* Set the page title, typically rendered in the layout's <title> tag *@
 @{
     ViewData["Title"] = "Home page";
 }
 
+@* ===========================
+   Page Content
+   =========================== *@
+
+@* Center-aligned hero section serving as the landing page content *@
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+    @* Large display heading using Bootstrap's display-4 typography class *@
+    <h1 class="display-4">Welcome to Northwind Traders</h1>
+
+    @* Company logo sourced from Microsoft's hosted Northwind asset.
+       img-fluid makes it responsive; my-4 adds vertical margin. *@
+    <img src="https://www.microsoft.com/en-us/power-platform/blog/wp-content/uploads/2019/06/nwindlogo.webp" 
+         alt="Northwind Foods" 
+         class="img-fluid my-4" />
+
+    @* Introductory tagline styled with Bootstrap's lead class
+       for slightly larger, lighter paragraph text *@
+    <p class="lead">
+        Northwind Traders is a gourmet food import and export company, 
+        specializing in bringing the finest delicacies from around the world to your table. 
+        Explore our wide range of products and meet our diverse customer base!
+    </p>
+
 </div>

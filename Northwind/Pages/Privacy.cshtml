@@ -1,8 +1,27 @@
-﻿@page
+﻿@* ===========================
+   Page Directives
+   =========================== *@
+
+@* Declare this as a routable Razor Page *@
+@page
+
+@* Bind this view to the PrivacyModel page model (code-behind) *@
 @model PrivacyModel
+
+@* Set the page title, typically rendered in the layout's <title> tag *@
 @{
     ViewData["Title"] = "Privacy Policy";
 }
+
+@* ===========================
+   Page Content
+   =========================== *@
+
+@* Display the page heading using the shared ViewData title *@
 <h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+@* Display today's date formatted as a readable string (e.g., "March 20, 2026") *@
+<p>Last updated: @DateTime.Now.ToString("MMMM dd, yyyy")</p>
+
+@* Static privacy policy statement for Northwind Traders *@
+<p>At Northwind Traders, we respect your privacy and are committed to protecting your personal data.</p>

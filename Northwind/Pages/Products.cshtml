@@ -1,0 +1,48 @@
+﻿@* ===========================
+   Page Directives
+   =========================== *@
+
+@* Declare this as a routable Razor Page *@
+@page
+
+@* Bind this view to the ProductsModel page model (code-behind) *@
+@model ProductsModel
+
+@* Set the page title, typically rendered in the layout's <title> tag *@
+@{
+    ViewData["Title"] = "Northwind Products";
+}
+
+@* ===========================
+   Page Content
+   =========================== *@
+
+@* Display the page heading using the shared ViewData title *@
+<h1>@ViewData["Title"]</h1>
+
+@* Render a Bootstrap-styled table of products from the page model *@
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Unit Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @* Loop through each product returned by the OnGet query *@
+        @foreach (var product in Model.Products)
+        {
+            <tr>
+                @* Display the product name as plain text *@
+                <td>@product.ProductName</td>
+
+                @* Display the category pulled from the joined Categories table *@
+                <td>@product.CategoryName</td>
+
+                @* Format the decimal price as local currency (e.g., $18.00) *@
+                <td>@product.UnitPrice.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>

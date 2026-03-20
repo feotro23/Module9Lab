@@ -1,31 +1,84 @@
+/* ===========================
+   Base Typography
+   =========================== */
+
+/* Set default font size for mobile-first approach */
 html {
   font-size: 14px;
 }
 
+/* Scale up font size for tablet and larger screens */
 @media (min-width: 768px) {
   html {
     font-size: 16px;
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+/* ===========================
+   Focus State Accessibility
+   =========================== */
+
+/* Custom focus ring for interactive elements: white inner ring + blue outer ring */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
+/* ===========================
+   Sticky Footer Layout
+   =========================== */
+
+/* Ensure the page fills at least the full viewport height */
 html {
   position: relative;
   min-height: 100%;
 }
 
+/* Reserve space at the bottom of the body for a fixed footer */
 body {
   margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+/* ===========================
+   Floating Label Form Inputs
+   =========================== */
+
+/* Right-align placeholder text and apply secondary color when not focused */
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+/* Left-align placeholder text when the input is focused */
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+/* ===========================
+   Table Styling
+   =========================== */
+
+/* Add spacing above tables */
+.table {
+  margin-top: 20px;
+}
+
+/* Light gray background for table header cells */
+.table th {
+  background-color: #f8f9fa;
+}
+
+/* Zebra-stripe even rows for readability */
+.table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Highlight rows on hover for easier scanning */
+.table tr:hover {
+  background-color: #e9ecef;
 }
